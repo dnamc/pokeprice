@@ -1,0 +1,11 @@
+[
+  {
+    "id": 1,
+    "priority": 1,
+    "action": {
+      "type": "modifyHeaders",
+      "requestHeaders": [{ "header": "User-Agent", "operation": "set", "value": "PokePrice-Extension/0.1.0" }]
+    },
+    "condition": { "requestDomains": ["tcgcsv.com"], "resourceTypes": ["xmlhttprequest", "other"] }
+  }
+]

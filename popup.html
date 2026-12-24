@@ -1,0 +1,66 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  :root { --bg: #fff; --fg: #1a1a1a; --muted: #6b6b6b; --line: #e6e6e6; --accent: #d93025; --hover: #f4f4f4; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #1f1f1f; --fg: #eee; --muted: #9a9a9a; --line: #333; --accent: #ff6b5e; --hover: #2a2a2a; }
+  }
+  body { margin: 0; width: 340px; background: var(--bg); color: var(--fg); font: 13px/1.4 system-ui, -apple-system, sans-serif; }
+  header { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+  header b { color: var(--accent); }
+  label { display: flex; gap: 6px; align-items: center; color: var(--muted); font-size: 12px; cursor: pointer; }
+  .row { display: flex; gap: 8px; align-items: center; margin: 10px 12px; }
+  .btn { padding: 7px 10px; border: 1px solid var(--line); border-radius: 8px; color: var(--fg); font-size: 13px; }
+  .btn:hover { background: var(--hover); }
+  input[type=search] { box-sizing: border-box; flex: 1; min-width: 0; padding: 7px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--fg); font: inherit; }
+  #results { max-height: 360px; overflow: auto; }
+  .r { display: flex; gap: 10px; padding: 8px 12px; text-decoration: none; color: inherit; }
+  .r:hover { background: var(--hover); }
+  .r img { width: 40px; height: 56px; object-fit: contain; flex: none; }
+  .r .n { font-weight: 600; }
+  .muted { color: var(--muted); font-size: 12px; }
+  .r .p { margin-left: auto; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; font-size: 12px; }
+  .r .p b { font-size: 13px; }
+  footer { display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; border-top: 1px solid var(--line); }
+  button { all: unset; cursor: pointer; color: var(--accent); font-size: 12px; }
+  .empty { padding: 12px; }
+  details { border-top: 1px solid var(--line); }
+  summary { padding: 8px 12px; cursor: pointer; color: var(--muted); font-size: 12px; }
+  summary b { float: right; color: var(--fg); font-variant-numeric: tabular-nums; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; padding: 0 12px 10px; }
+  .grid label { justify-content: space-between; white-space: nowrap; }
+  .grid label:has(input[type=checkbox]) { justify-content: flex-start; }
+  .grid input[type=number] { width: 52px; padding: 3px 6px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--fg); font: inherit; text-align: right; }
+  .try { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 4px; }
+  .try label { justify-content: flex-start; } .try input[type=number] { width: 80px; }
+  .good { color: var(--good); } .neg { color: var(--accent); }
+  :root { --good: #1e8e3e; }
+  @media (prefers-color-scheme: dark) { :root { --good: #5bb974; } }
+</style>
+</head>
+<body>
+  <header><b>PokéPrice</b><label title="Show prices automatically on product pages"><input type="checkbox" id="auto"> Auto-detect</label></header>
+  <div class="row"><input type="search" id="q" placeholder="Card or product · e.g. Charizard ex 223/197" autofocus><button id="scan" class="btn" title="Drag a box around a card on the page (Alt+Shift+S)">Scan</button></div>
+  <div id="results"></div>
+  <details id="sell">
+    <summary title="What a TCGplayer sale leaves you after fees, postage and the mailer">Selling costs <b id="tryOut"></b></summary>
+    <div class="grid">
+      <div class="try"><label title="Sale price per card">Price US$ <input type="number" id="tryP" step="0.01" min="0" placeholder="0.00"></label><span class="muted" id="tryNote"></span></div>
+      <label title="Shipping charged to the buyer">Ship US$ <input type="number" data-k="S" step="0.01" min="0"></label>
+      <label title="Postage you pay">Postage CA$ <input type="number" data-k="P" step="0.01" min="0"></label>
+      <label title="Mailer, sleeve, toploader">Mailer CA$ <input type="number" data-k="M" step="0.01" min="0"></label>
+      <label title="What one card cost you">Cost CA$ <input type="number" data-k="K" step="0.01" min="0"></label>
+      <label title="Cards in one order">Cards <input type="number" data-k="n" step="1" min="1"></label>
+      <label title="Target margin for the suggested price">Target % <input type="number" data-k="m" data-pct step="1" min="0" max="85"></label>
+      <label title="International buyer: 3.5% transaction fee instead of 2.5%"><input type="checkbox" data-k="intl"> International</label>
+      <label title="A friend's card: they get the sale minus fees, you keep your cut"><input type="checkbox" data-k="friend"> Friend's</label>
+      <label title="Your cut of a friend's card">Cut % <input type="number" data-k="k" data-pct step="1" min="0" max="100"></label>
+    </div>
+  </details>
+  <footer><span class="muted" id="status"></span><button id="refresh" title="Re-download catalog from tcgcsv.com">Refresh</button></footer>
+  <script src="margin.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

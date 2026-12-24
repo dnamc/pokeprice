@@ -1,0 +1,76 @@
+{
+  "manifest_version": 3,
+  "name": "PokéPrice",
+  "version": "0.4.0",
+  "description": "Spots Pokémon TCG cards and sealed products on any page and shows the TCGplayer market price.",
+  "icons": {
+    "16": "icons/16.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/16.png",
+      "48": "icons/48.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*",
+        "file:///*"
+      ],
+      "js": [
+        "margin.js",
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "permissions": [
+    "storage",
+    "unlimitedStorage",
+    "contextMenus",
+    "alarms",
+    "scripting",
+    "activeTab",
+    "declarativeNetRequestWithHostAccess",
+    "offscreen"
+  ],
+  "host_permissions": [
+    "https://tcgcsv.com/*",
+    "<all_urls>"
+  ],
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "user-agent",
+        "enabled": true,
+        "path": "rules.json"
+      }
+    ]
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
+  },
+  "commands": {
+    "price-check": {
+      "suggested_key": {
+        "default": "Alt+Shift+P"
+      },
+      "description": "Price check selection or page"
+    },
+    "scan-area": {
+      "suggested_key": {
+        "default": "Alt+Shift+S"
+      },
+      "description": "Scan an area of the screen for a card"
+    }
+  }
+}
